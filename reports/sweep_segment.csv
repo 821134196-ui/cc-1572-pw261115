@@ -1,0 +1,11 @@
+seg_ticks_ms,seg_bytes_KiB,policy,short_max_wait_ms,short_p95_wait_ms,short_mean_wait_ms,short_sla_breaches,long_retransmit_bytes,long_makespan_ms,long_completed
+1,16,fixed,6.0,6.0,3.5,2,0,1024,6
+1,16,borrow,7.0,7.0,4.5,4,0,518,6
+2,32,fixed,6.0,6.0,3.5,2,0,1024,6
+2,32,borrow,8.0,8.0,5.5,6,0,518,6
+4,64,fixed,6.0,6.0,3.5,2,0,1024,6
+4,64,borrow,8.0,8.0,5.5,6,0,518,6
+8,128,fixed,6.0,6.0,3.5,2,0,1024,6
+8,128,borrow,12.0,12.0,9.5,12,0,518,6
+16,256,fixed,6.0,6.0,3.5,2,0,1024,6
+16,256,borrow,20.0,20.0,17.5,12,0,518,6

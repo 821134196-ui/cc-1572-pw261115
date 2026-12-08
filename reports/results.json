@@ -1,0 +1,1493 @@
+{
+  "config": {
+    "seg_bytes": 65536,
+    "rate_b_per_ms": 16384,
+    "short_bytes": 16384,
+    "reserved_r": 2,
+    "short_sla_ms": 5
+  },
+  "scenarios": [
+    {
+      "key": "burst",
+      "title": "Small-request burst",
+      "description": "Six 8 MiB long streams start at t=0 (borrow fills all 6 slots, two via reserved-slot loans). At t=50 a burst of 12 short requests arrives. Fixed keeps 2 dedicated short slots; borrow must reclaim the 2 loaned slots at the next segment boundary.",
+      "horizon_ms": 1300,
+      "cap_trace": [
+        {
+          "at": 0,
+          "cap": 6
+        }
+      ],
+      "shorts": [
+        {
+          "at": 50,
+          "count": 12,
+          "size_bytes": null
+        }
+      ],
+      "longs": [
+        {
+          "at": 0,
+          "count": 6,
+          "bytes_total": null
+        }
+      ],
+      "outages": [],
+      "policies": {
+        "fixed": {
+          "metrics": {
+            "policy": "fixed",
+            "scenario": "burst",
+            "short_count": 12,
+            "short_wait_max_ms": 6.0,
+            "short_wait_p95_ms": 6.0,
+            "short_wait_p99_ms": 6.0,
+            "short_wait_mean_ms": 3.5,
+            "short_sla_breaches": 2,
+            "long_count": 6,
+            "long_completed": 6,
+            "long_retransmit_bytes": 0,
+            "long_retransmit_events": 0,
+            "long_payload_bytes": 50331648,
+            "long_delivered_bytes": 50331648,
+            "long_retransmit_ratio": 0.0,
+            "long_makespan_ms": 1024,
+            "notes": []
+          },
+          "short_waits_ms": [
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            4,
+            4,
+            5,
+            5,
+            6,
+            6
+          ],
+          "short_admitted_ms": [
+            50,
+            50,
+            51,
+            51,
+            52,
+            52,
+            53,
+            53,
+            54,
+            54,
+            55,
+            55
+          ],
+          "retransmits": [],
+          "timeline": [
+            {
+              "t": 0,
+              "kind": "long_admit",
+              "detail": "L000 admitted (base); checkpoint=0B"
+            },
+            {
+              "t": 0,
+              "kind": "long_admit",
+              "detail": "L001 admitted (base); checkpoint=0B"
+            },
+            {
+              "t": 0,
+              "kind": "long_admit",
+              "detail": "L002 admitted (base); checkpoint=0B"
+            },
+            {
+              "t": 0,
+              "kind": "long_admit",
+              "detail": "L003 admitted (base); checkpoint=0B"
+            },
+            {
+              "t": 512,
+              "kind": "long_complete",
+              "detail": "L000 done at 512ms (8388608B)"
+            },
+            {
+              "t": 512,
+              "kind": "long_complete",
+              "detail": "L001 done at 512ms (8388608B)"
+            },
+            {
+              "t": 512,
+              "kind": "long_complete",
+              "detail": "L002 done at 512ms (8388608B)"
+            },
+            {
+              "t": 512,
+              "kind": "long_complete",
+              "detail": "L003 done at 512ms (8388608B)"
+            },
+            {
+              "t": 512,
+              "kind": "long_admit",
+              "detail": "L004 admitted (base); checkpoint=0B"
+            },
+            {
+              "t": 512,
+              "kind": "long_admit",
+              "detail": "L005 admitted (base); checkpoint=0B"
+            },
+            {
+              "t": 1024,
+              "kind": "long_complete",
+              "detail": "L004 done at 1024ms (8388608B)"
+            },
+            {
+              "t": 1024,
+              "kind": "long_complete",
+              "detail": "L005 done at 1024ms (8388608B)"
+            }
+          ]
+        },
+        "borrow": {
+          "metrics": {
+            "policy": "borrow",
+            "scenario": "burst",
+            "short_count": 12,
+            "short_wait_max_ms": 8.0,
+            "short_wait_p95_ms": 8.0,
+            "short_wait_p99_ms": 8.0,
+            "short_wait_mean_ms": 5.5,
+            "short_sla_breaches": 6,
+            "long_count": 6,
+            "long_completed": 6,
+            "long_retransmit_bytes": 0,
+            "long_retransmit_events": 0,
+            "long_payload_bytes": 50331648,
+            "long_delivered_bytes": 50331648,
+            "long_retransmit_ratio": 0.0,
+            "long_makespan_ms": 518,
+            "notes": []
+          },
+          "short_waits_ms": [
+            3,
+            3,
+            4,
+            4,
+            5,
+            5,
+            6,
+            6,
+            7,
+            7,
+            8,
+            8
+          ],
+          "short_admitted_ms": [
+            52,
+            52,
+            53,
+            53,
+            54,
+            54,
+            55,
+            55,
+            56,
+            56,
+            57,
+            57
+          ],
+          "retransmits": [],
+          "timeline": [
+            {
+              "t": 0,
+              "kind": "long_admit",
+              "detail": "L000 admitted (base); checkpoint=0B"
+            },
+            {
+              "t": 0,
+              "kind": "long_admit",
+              "detail": "L001 admitted (base); checkpoint=0B"
+            },
+            {
+              "t": 0,
+              "kind": "long_admit",
+              "detail": "L002 admitted (base); checkpoint=0B"
+            },
+            {
+              "t": 0,
+              "kind": "long_admit",
+              "detail": "L003 admitted (base); checkpoint=0B"
+            },
+            {
+              "t": 0,
+              "kind": "long_admit",
+              "detail": "L004 admitted (loan); checkpoint=0B"
+            },
+            {
+              "t": 0,
+              "kind": "long_admit",
+              "detail": "L005 admitted (loan); checkpoint=0B"
+            },
+            {
+              "t": 50,
+              "kind": "reclaim_requested",
+              "detail": "short waiting; reclaim borrowed slot from L004 at next boundary"
+            },
+            {
+              "t": 50,
+              "kind": "reclaim_requested",
+              "detail": "short waiting; reclaim borrowed slot from L005 at next boundary"
+            },
+            {
+              "t": 52,
+              "kind": "boundary_release",
+              "detail": "L004 returned slot at segment boundary (reason=short_reclaim, loan=True, checkpoint=851968B)"
+            },
+            {
+              "t": 52,
+              "kind": "boundary_release",
+              "detail": "L005 returned slot at segment boundary (reason=short_reclaim, loan=True, checkpoint=851968B)"
+            },
+            {
+              "t": 58,
+              "kind": "long_admit",
+              "detail": "L004 admitted (loan); checkpoint=851968B"
+            },
+            {
+              "t": 58,
+              "kind": "long_admit",
+              "detail": "L005 admitted (loan); checkpoint=851968B"
+            },
+            {
+              "t": 512,
+              "kind": "long_complete",
+              "detail": "L000 done at 512ms (8388608B)"
+            },
+            {
+              "t": 512,
+              "kind": "long_complete",
+              "detail": "L001 done at 512ms (8388608B)"
+            },
+            {
+              "t": 512,
+              "kind": "long_complete",
+              "detail": "L002 done at 512ms (8388608B)"
+            },
+            {
+              "t": 512,
+              "kind": "long_complete",
+              "detail": "L003 done at 512ms (8388608B)"
+            },
+            {
+              "t": 518,
+              "kind": "long_complete",
+              "detail": "L004 done at 518ms (8388608B)"
+            },
+            {
+              "t": 518,
+              "kind": "long_complete",
+              "detail": "L005 done at 518ms (8388608B)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "interrupt",
+      "title": "Long-stream interruption and resume",
+      "description": "Six long streams run; a hard downstream interruption resets all active long connections at t=201 (mid-segment) and the long path recovers at t=231, after which streams resume from their last segment boundary. A 4-short burst at t=180 and an 8-short burst at t=235 bracket the outage.",
+      "horizon_ms": 1300,
+      "cap_trace": [
+        {
+          "at": 0,
+          "cap": 6
+        }
+      ],
+      "shorts": [
+        {
+          "at": 180,
+          "count": 4,
+          "size_bytes": null
+        },
+        {
+          "at": 235,
+          "count": 8,
+          "size_bytes": null
+        }
+      ],
+      "longs": [
+        {
+          "at": 0,
+          "count": 6,
+          "bytes_total": null
+        }
+      ],
+      "outages": [
+        {
+          "at": 201,
+          "resume": 231
+        }
+      ],
+      "policies": {
+        "fixed": {
+          "metrics": {
+            "policy": "fixed",
+            "scenario": "interrupt",
+            "short_count": 12,
+            "short_wait_max_ms": 4.0,
+            "short_wait_p95_ms": 4.0,
+            "short_wait_p99_ms": 4.0,
+            "short_wait_mean_ms": 2.167,
+            "short_sla_breaches": 0,
+            "long_count": 6,
+            "long_completed": 6,
+            "long_retransmit_bytes": 262144,
+            "long_retransmit_events": 4,
+            "long_payload_bytes": 50331648,
+            "long_delivered_bytes": 50331648,
+            "long_retransmit_ratio": 0.005208,
+            "long_makespan_ms": 1055,
+            "notes": []
+          },
+          "short_waits_ms": [
+            1,
+            1,
+            2,
+            2,
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            4,
+            4
+          ],
+          "short_admitted_ms": [
+            180,
+            180,
+            181,
+            181,
+            235,
+            235,
+            236,
+            236,
+            237,
+            237,
+            238,
+            238
+          ],
+          "retransmits": [
+            {
+              "t": 201,
+              "lid": "L000",
+              "reason": "outage_reset",
+              "bytes_retransmitted": 65536
+            },
+            {
+              "t": 201,
+              "lid": "L001",
+              "reason": "outage_reset",
+              "bytes_retransmitted": 65536
+            },
+            {
+              "t": 201,
+              "lid": "L002",
+              "reason": "outage_reset",
+              "bytes_retransmitted": 65536
+            },
+            {
+              "t": 201,
+              "lid": "L003",
+              "reason": "outage_reset",
+              "bytes_retransmitted": 65536
+            }
+          ],
+          "timeline": [
+            {
+              "t": 0,
+              "kind": "long_admit",
+              "detail": "L000 admitted (base); checkpoint=0B"
+            },
+            {
+              "t": 0,
+              "kind": "long_admit",
+              "detail": "L001 admitted (base); checkpoint=0B"
+            },
+            {
+              "t": 0,
+              "kind": "long_admit",
+              "detail": "L002 admitted (base); checkpoint=0B"
+            },
+            {
+              "t": 0,
+              "kind": "long_admit",
+              "detail": "L003 admitted (base); checkpoint=0B"
+            },
+            {
+              "t": 201,
+              "kind": "outage_start",
+              "detail": "hard interruption; 4 long(s) reset"
+            },
+            {
+              "t": 201,
+              "kind": "kill",
+              "detail": "L000 killed mid-segment (outage_reset); +65536B retransmit; checkpoint=3276800B"
+            },
+            {
+              "t": 201,
+              "kind": "kill",
+              "detail": "L001 killed mid-segment (outage_reset); +65536B retransmit; checkpoint=3276800B"
+            },
+            {
+              "t": 201,
+              "kind": "kill",
+              "detail": "L002 killed mid-segment (outage_reset); +65536B retransmit; checkpoint=3276800B"
+            },
+            {
+              "t": 201,
+              "kind": "kill",
+              "detail": "L003 killed mid-segment (outage_reset); +65536B retransmit; checkpoint=3276800B"
+            },
+            {
+              "t": 231,
+              "kind": "outage_end",
+              "detail": "long path recovered"
+            },
+            {
+              "t": 231,
+              "kind": "long_admit",
+              "detail": "L000 admitted (base); checkpoint=3276800B"
+            },
+            {
+              "t": 231,
+              "kind": "long_admit",
+              "detail": "L001 admitted (base); checkpoint=3276800B"
+            },
+            {
+              "t": 231,
+              "kind": "long_admit",
+              "detail": "L002 admitted (base); checkpoint=3276800B"
+            },
+            {
+              "t": 231,
+              "kind": "long_admit",
+              "detail": "L003 admitted (base); checkpoint=3276800B"
+            },
+            {
+              "t": 543,
+              "kind": "long_complete",
+              "detail": "L000 done at 543ms (8388608B)"
+            },
+            {
+              "t": 543,
+              "kind": "long_complete",
+              "detail": "L001 done at 543ms (8388608B)"
+            },
+            {
+              "t": 543,
+              "kind": "long_complete",
+              "detail": "L002 done at 543ms (8388608B)"
+            },
+            {
+              "t": 543,
+              "kind": "long_complete",
+              "detail": "L003 done at 543ms (8388608B)"
+            },
+            {
+              "t": 543,
+              "kind": "long_admit",
+              "detail": "L004 admitted (base); checkpoint=0B"
+            },
+            {
+              "t": 543,
+              "kind": "long_admit",
+              "detail": "L005 admitted (base); checkpoint=0B"
+            },
+            {
+              "t": 1055,
+              "kind": "long_complete",
+              "detail": "L004 done at 1055ms (8388608B)"
+            },
+            {
+              "t": 1055,
+              "kind": "long_complete",
+              "detail": "L005 done at 1055ms (8388608B)"
+            }
+          ]
+        },
+        "borrow": {
+          "metrics": {
+            "policy": "borrow",
+            "scenario": "interrupt",
+            "short_count": 12,
+            "short_wait_max_ms": 8.0,
+            "short_wait_p95_ms": 8.0,
+            "short_wait_p99_ms": 8.0,
+            "short_wait_mean_ms": 6.167,
+            "short_sla_breaches": 8,
+            "long_count": 6,
+            "long_completed": 6,
+            "long_retransmit_bytes": 393216,
+            "long_retransmit_events": 6,
+            "long_payload_bytes": 50331648,
+            "long_delivered_bytes": 50331648,
+            "long_retransmit_ratio": 0.007812,
+            "long_makespan_ms": 551,
+            "notes": []
+          },
+          "short_waits_ms": [
+            5,
+            5,
+            6,
+            6,
+            5,
+            5,
+            6,
+            6,
+            7,
+            7,
+            8,
+            8
+          ],
+          "short_admitted_ms": [
+            184,
+            184,
+            185,
+            185,
+            239,
+            239,
+            240,
+            240,
+            241,
+            241,
+            242,
+            242
+          ],
+          "retransmits": [
+            {
+              "t": 201,
+              "lid": "L000",
+              "reason": "outage_reset",
+              "bytes_retransmitted": 65536
+            },
+            {
+              "t": 201,
+              "lid": "L001",
+              "reason": "outage_reset",
+              "bytes_retransmitted": 65536
+            },
+            {
+              "t": 201,
+              "lid": "L002",
+              "reason": "outage_reset",
+              "bytes_retransmitted": 65536
+            },
+            {
+              "t": 201,
+              "lid": "L003",
+              "reason": "outage_reset",
+              "bytes_retransmitted": 65536
+            },
+            {
+              "t": 201,
+              "lid": "L004",
+              "reason": "outage_reset",
+              "bytes_retransmitted": 65536
+            },
+            {
+              "t": 201,
+              "lid": "L005",
+              "reason": "outage_reset",
+              "bytes_retransmitted": 65536
+            }
+          ],
+          "timeline": [
+            {
+              "t": 0,
+              "kind": "long_admit",
+              "detail": "L000 admitted (base); checkpoint=0B"
+            },
+            {
+              "t": 0,
+              "kind": "long_admit",
+              "detail": "L001 admitted (base); checkpoint=0B"
+            },
+            {
+              "t": 0,
+              "kind": "long_admit",
+              "detail": "L002 admitted (base); checkpoint=0B"
+            },
+            {
+              "t": 0,
+              "kind": "long_admit",
+              "detail": "L003 admitted (base); checkpoint=0B"
+            },
+            {
+              "t": 0,
+              "kind": "long_admit",
+              "detail": "L004 admitted (loan); checkpoint=0B"
+            },
+            {
+              "t": 0,
+              "kind": "long_admit",
+              "detail": "L005 admitted (loan); checkpoint=0B"
+            },
+            {
+              "t": 180,
+              "kind": "reclaim_requested",
+              "detail": "short waiting; reclaim borrowed slot from L004 at next boundary"
+            },
+            {
+              "t": 180,
+              "kind": "reclaim_requested",
+              "detail": "short waiting; reclaim borrowed slot from L005 at next boundary"
+            },
+            {
+              "t": 184,
+              "kind": "boundary_release",
+              "detail": "L004 returned slot at segment boundary (reason=short_reclaim, loan=True, checkpoint=3014656B)"
+            },
+            {
+              "t": 184,
+              "kind": "boundary_release",
+              "detail": "L005 returned slot at segment boundary (reason=short_reclaim, loan=True, checkpoint=3014656B)"
+            },
+            {
+              "t": 186,
+              "kind": "long_admit",
+              "detail": "L004 admitted (loan); checkpoint=3014656B"
+            },
+            {
+              "t": 186,
+              "kind": "long_admit",
+              "detail": "L005 admitted (loan); checkpoint=3014656B"
+            },
+            {
+              "t": 201,
+              "kind": "outage_start",
+              "detail": "hard interruption; 6 long(s) reset"
+            },
+            {
+              "t": 201,
+              "kind": "kill",
+              "detail": "L000 killed mid-segment (outage_reset); +65536B retransmit; checkpoint=3276800B"
+            },
+            {
+              "t": 201,
+              "kind": "kill",
+              "detail": "L001 killed mid-segment (outage_reset); +65536B retransmit; checkpoint=3276800B"
+            },
+            {
+              "t": 201,
+              "kind": "kill",
+              "detail": "L002 killed mid-segment (outage_reset); +65536B retransmit; checkpoint=3276800B"
+            },
+            {
+              "t": 201,
+              "kind": "kill",
+              "detail": "L003 killed mid-segment (outage_reset); +65536B retransmit; checkpoint=3276800B"
+            },
+            {
+              "t": 201,
+              "kind": "kill",
+              "detail": "L004 killed mid-segment (outage_reset); +65536B retransmit; checkpoint=3211264B"
+            },
+            {
+              "t": 201,
+              "kind": "kill",
+              "detail": "L005 killed mid-segment (outage_reset); +65536B retransmit; checkpoint=3211264B"
+            },
+            {
+              "t": 231,
+              "kind": "outage_end",
+              "detail": "long path recovered"
+            },
+            {
+              "t": 231,
+              "kind": "long_admit",
+              "detail": "L000 admitted (base); checkpoint=3276800B"
+            },
+            {
+              "t": 231,
+              "kind": "long_admit",
+              "detail": "L001 admitted (base); checkpoint=3276800B"
+            },
+            {
+              "t": 231,
+              "kind": "long_admit",
+              "detail": "L002 admitted (base); checkpoint=3276800B"
+            },
+            {
+              "t": 231,
+              "kind": "long_admit",
+              "detail": "L003 admitted (base); checkpoint=3276800B"
+            },
+            {
+              "t": 231,
+              "kind": "long_admit",
+              "detail": "L004 admitted (loan); checkpoint=3211264B"
+            },
+            {
+              "t": 231,
+              "kind": "long_admit",
+              "detail": "L005 admitted (loan); checkpoint=3211264B"
+            },
+            {
+              "t": 235,
+              "kind": "reclaim_requested",
+              "detail": "short waiting; reclaim borrowed slot from L004 at next boundary"
+            },
+            {
+              "t": 235,
+              "kind": "reclaim_requested",
+              "detail": "short waiting; reclaim borrowed slot from L005 at next boundary"
+            },
+            {
+              "t": 239,
+              "kind": "boundary_release",
+              "detail": "L004 returned slot at segment boundary (reason=short_reclaim, loan=True, checkpoint=3342336B)"
+            },
+            {
+              "t": 239,
+              "kind": "boundary_release",
+              "detail": "L005 returned slot at segment boundary (reason=short_reclaim, loan=True, checkpoint=3342336B)"
+            },
+            {
+              "t": 243,
+              "kind": "long_admit",
+              "detail": "L004 admitted (loan); checkpoint=3342336B"
+            },
+            {
+              "t": 243,
+              "kind": "long_admit",
+              "detail": "L005 admitted (loan); checkpoint=3342336B"
+            },
+            {
+              "t": 543,
+              "kind": "long_complete",
+              "detail": "L000 done at 543ms (8388608B)"
+            },
+            {
+              "t": 543,
+              "kind": "long_complete",
+              "detail": "L001 done at 543ms (8388608B)"
+            },
+            {
+              "t": 543,
+              "kind": "long_complete",
+              "detail": "L002 done at 543ms (8388608B)"
+            },
+            {
+              "t": 543,
+              "kind": "long_complete",
+              "detail": "L003 done at 543ms (8388608B)"
+            },
+            {
+              "t": 551,
+              "kind": "long_complete",
+              "detail": "L004 done at 551ms (8388608B)"
+            },
+            {
+              "t": 551,
+              "kind": "long_complete",
+              "detail": "L005 done at 551ms (8388608B)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "capdrop",
+      "title": "Downstream capacity reduction",
+      "description": "Downstream concurrency cap drops 6 -> 3 at t=123 (a mid-segment instant) and recovers to 6 at t=320. Short traffic: 2 at t=90, 3 at t=124 (right at the shrink), 4 at t=200, 2 at t=260. Fixed hard-evicts excess longs immediately; borrow drains them at segment boundaries.",
+      "horizon_ms": 1300,
+      "cap_trace": [
+        {
+          "at": 0,
+          "cap": 6
+        },
+        {
+          "at": 123,
+          "cap": 3
+        },
+        {
+          "at": 320,
+          "cap": 6
+        }
+      ],
+      "shorts": [
+        {
+          "at": 90,
+          "count": 2,
+          "size_bytes": null
+        },
+        {
+          "at": 124,
+          "count": 3,
+          "size_bytes": null
+        },
+        {
+          "at": 200,
+          "count": 4,
+          "size_bytes": null
+        },
+        {
+          "at": 260,
+          "count": 2,
+          "size_bytes": null
+        }
+      ],
+      "longs": [
+        {
+          "at": 0,
+          "count": 6,
+          "bytes_total": null
+        }
+      ],
+      "outages": [],
+      "policies": {
+        "fixed": {
+          "metrics": {
+            "policy": "fixed",
+            "scenario": "capdrop",
+            "short_count": 11,
+            "short_wait_max_ms": 2.0,
+            "short_wait_p95_ms": 2.0,
+            "short_wait_p99_ms": 2.0,
+            "short_wait_mean_ms": 1.273,
+            "short_sla_breaches": 0,
+            "long_count": 6,
+            "long_completed": 6,
+            "long_retransmit_bytes": 196608,
+            "long_retransmit_events": 3,
+            "long_payload_bytes": 50331648,
+            "long_delivered_bytes": 50331648,
+            "long_retransmit_ratio": 0.003906,
+            "long_makespan_ms": 1224,
+            "notes": []
+          },
+          "short_waits_ms": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            1,
+            1,
+            2,
+            2,
+            1,
+            1
+          ],
+          "short_admitted_ms": [
+            90,
+            90,
+            124,
+            124,
+            125,
+            200,
+            200,
+            201,
+            201,
+            260,
+            260
+          ],
+          "retransmits": [
+            {
+              "t": 123,
+              "lid": "L001",
+              "reason": "cap_evict",
+              "bytes_retransmitted": 65536
+            },
+            {
+              "t": 123,
+              "lid": "L002",
+              "reason": "cap_evict",
+              "bytes_retransmitted": 65536
+            },
+            {
+              "t": 123,
+              "lid": "L003",
+              "reason": "cap_evict",
+              "bytes_retransmitted": 65536
+            }
+          ],
+          "timeline": [
+            {
+              "t": 0,
+              "kind": "long_admit",
+              "detail": "L000 admitted (base); checkpoint=0B"
+            },
+            {
+              "t": 0,
+              "kind": "long_admit",
+              "detail": "L001 admitted (base); checkpoint=0B"
+            },
+            {
+              "t": 0,
+              "kind": "long_admit",
+              "detail": "L002 admitted (base); checkpoint=0B"
+            },
+            {
+              "t": 0,
+              "kind": "long_admit",
+              "detail": "L003 admitted (base); checkpoint=0B"
+            },
+            {
+              "t": 123,
+              "kind": "cap",
+              "detail": "downstream cap -> 3 (book={'cap': 3, 'used': 4, 'free': -1, 'short_held': 0, 'long_base': 4, 'long_loan': 0})"
+            },
+            {
+              "t": 123,
+              "kind": "kill",
+              "detail": "L001 killed mid-segment (cap_evict); +65536B retransmit; checkpoint=1966080B"
+            },
+            {
+              "t": 123,
+              "kind": "kill",
+              "detail": "L002 killed mid-segment (cap_evict); +65536B retransmit; checkpoint=1966080B"
+            },
+            {
+              "t": 123,
+              "kind": "kill",
+              "detail": "L003 killed mid-segment (cap_evict); +65536B retransmit; checkpoint=1966080B"
+            },
+            {
+              "t": 320,
+              "kind": "cap",
+              "detail": "downstream cap -> 6 (book={'cap': 6, 'used': 1, 'free': 5, 'short_held': 0, 'long_base': 1, 'long_loan': 0})"
+            },
+            {
+              "t": 320,
+              "kind": "long_admit",
+              "detail": "L001 admitted (base); checkpoint=1966080B"
+            },
+            {
+              "t": 320,
+              "kind": "long_admit",
+              "detail": "L002 admitted (base); checkpoint=1966080B"
+            },
+            {
+              "t": 320,
+              "kind": "long_admit",
+              "detail": "L003 admitted (base); checkpoint=1966080B"
+            },
+            {
+              "t": 512,
+              "kind": "long_complete",
+              "detail": "L000 done at 512ms (8388608B)"
+            },
+            {
+              "t": 512,
+              "kind": "long_admit",
+              "detail": "L004 admitted (base); checkpoint=0B"
+            },
+            {
+              "t": 712,
+              "kind": "long_complete",
+              "detail": "L001 done at 712ms (8388608B)"
+            },
+            {
+              "t": 712,
+              "kind": "long_complete",
+              "detail": "L002 done at 712ms (8388608B)"
+            },
+            {
+              "t": 712,
+              "kind": "long_complete",
+              "detail": "L003 done at 712ms (8388608B)"
+            },
+            {
+              "t": 712,
+              "kind": "long_admit",
+              "detail": "L005 admitted (base); checkpoint=0B"
+            },
+            {
+              "t": 1024,
+              "kind": "long_complete",
+              "detail": "L004 done at 1024ms (8388608B)"
+            },
+            {
+              "t": 1224,
+              "kind": "long_complete",
+              "detail": "L005 done at 1224ms (8388608B)"
+            }
+          ]
+        },
+        "borrow": {
+          "metrics": {
+            "policy": "borrow",
+            "scenario": "capdrop",
+            "short_count": 11,
+            "short_wait_max_ms": 5.0,
+            "short_wait_p95_ms": 5.0,
+            "short_wait_p99_ms": 5.0,
+            "short_wait_mean_ms": 3.091,
+            "short_sla_breaches": 0,
+            "long_count": 6,
+            "long_completed": 6,
+            "long_retransmit_bytes": 0,
+            "long_retransmit_events": 0,
+            "long_payload_bytes": 50331648,
+            "long_delivered_bytes": 50331648,
+            "long_retransmit_ratio": 0.0,
+            "long_makespan_ms": 652,
+            "notes": []
+          },
+          "short_waits_ms": [
+            3,
+            3,
+            2,
+            2,
+            3,
+            3,
+            4,
+            4,
+            5,
+            2,
+            3
+          ],
+          "short_admitted_ms": [
+            92,
+            92,
+            125,
+            125,
+            126,
+            202,
+            203,
+            203,
+            204,
+            261,
+            262
+          ],
+          "retransmits": [],
+          "timeline": [
+            {
+              "t": 0,
+              "kind": "long_admit",
+              "detail": "L000 admitted (base); checkpoint=0B"
+            },
+            {
+              "t": 0,
+              "kind": "long_admit",
+              "detail": "L001 admitted (base); checkpoint=0B"
+            },
+            {
+              "t": 0,
+              "kind": "long_admit",
+              "detail": "L002 admitted (base); checkpoint=0B"
+            },
+            {
+              "t": 0,
+              "kind": "long_admit",
+              "detail": "L003 admitted (base); checkpoint=0B"
+            },
+            {
+              "t": 0,
+              "kind": "long_admit",
+              "detail": "L004 admitted (loan); checkpoint=0B"
+            },
+            {
+              "t": 0,
+              "kind": "long_admit",
+              "detail": "L005 admitted (loan); checkpoint=0B"
+            },
+            {
+              "t": 90,
+              "kind": "reclaim_requested",
+              "detail": "short waiting; reclaim borrowed slot from L004 at next boundary"
+            },
+            {
+              "t": 90,
+              "kind": "reclaim_requested",
+              "detail": "short waiting; reclaim borrowed slot from L005 at next boundary"
+            },
+            {
+              "t": 92,
+              "kind": "boundary_release",
+              "detail": "L004 returned slot at segment boundary (reason=short_reclaim, loan=True, checkpoint=1507328B)"
+            },
+            {
+              "t": 92,
+              "kind": "boundary_release",
+              "detail": "L005 returned slot at segment boundary (reason=short_reclaim, loan=True, checkpoint=1507328B)"
+            },
+            {
+              "t": 93,
+              "kind": "long_admit",
+              "detail": "L004 admitted (loan); checkpoint=1507328B"
+            },
+            {
+              "t": 93,
+              "kind": "long_admit",
+              "detail": "L005 admitted (loan); checkpoint=1507328B"
+            },
+            {
+              "t": 123,
+              "kind": "cap",
+              "detail": "downstream cap -> 3 (book={'cap': 3, 'used': 6, 'free': -3, 'short_held': 0, 'long_base': 4, 'long_loan': 2})"
+            },
+            {
+              "t": 123,
+              "kind": "release_requested",
+              "detail": "L001 marked for boundary return (cap 3)"
+            },
+            {
+              "t": 123,
+              "kind": "release_requested",
+              "detail": "L002 marked for boundary return (cap 3)"
+            },
+            {
+              "t": 123,
+              "kind": "release_requested",
+              "detail": "L003 marked for boundary return (cap 3)"
+            },
+            {
+              "t": 123,
+              "kind": "release_requested",
+              "detail": "L004 marked for boundary return (cap 3)"
+            },
+            {
+              "t": 123,
+              "kind": "release_requested",
+              "detail": "L005 marked for boundary return (cap 3)"
+            },
+            {
+              "t": 124,
+              "kind": "boundary_release",
+              "detail": "L001 returned slot at segment boundary (reason=cap_shrink, loan=False, checkpoint=2031616B)"
+            },
+            {
+              "t": 124,
+              "kind": "boundary_release",
+              "detail": "L002 returned slot at segment boundary (reason=cap_shrink, loan=False, checkpoint=2031616B)"
+            },
+            {
+              "t": 124,
+              "kind": "boundary_release",
+              "detail": "L003 returned slot at segment boundary (reason=cap_shrink, loan=False, checkpoint=2031616B)"
+            },
+            {
+              "t": 125,
+              "kind": "boundary_release",
+              "detail": "L004 returned slot at segment boundary (reason=cap_shrink, loan=True, checkpoint=2031616B)"
+            },
+            {
+              "t": 125,
+              "kind": "boundary_release",
+              "detail": "L005 returned slot at segment boundary (reason=cap_shrink, loan=True, checkpoint=2031616B)"
+            },
+            {
+              "t": 126,
+              "kind": "long_admit",
+              "detail": "L001 admitted (loan); checkpoint=2031616B"
+            },
+            {
+              "t": 127,
+              "kind": "long_admit",
+              "detail": "L002 admitted (loan); checkpoint=2031616B"
+            },
+            {
+              "t": 200,
+              "kind": "reclaim_requested",
+              "detail": "short waiting; reclaim borrowed slot from L001 at next boundary"
+            },
+            {
+              "t": 200,
+              "kind": "reclaim_requested",
+              "detail": "short waiting; reclaim borrowed slot from L002 at next boundary"
+            },
+            {
+              "t": 202,
+              "kind": "boundary_release",
+              "detail": "L001 returned slot at segment boundary (reason=short_reclaim, loan=True, checkpoint=3276800B)"
+            },
+            {
+              "t": 203,
+              "kind": "boundary_release",
+              "detail": "L002 returned slot at segment boundary (reason=short_reclaim, loan=True, checkpoint=3276800B)"
+            },
+            {
+              "t": 204,
+              "kind": "long_admit",
+              "detail": "L003 admitted (loan); checkpoint=2031616B"
+            },
+            {
+              "t": 205,
+              "kind": "long_admit",
+              "detail": "L004 admitted (loan); checkpoint=2031616B"
+            },
+            {
+              "t": 260,
+              "kind": "reclaim_requested",
+              "detail": "short waiting; reclaim borrowed slot from L003 at next boundary"
+            },
+            {
+              "t": 260,
+              "kind": "reclaim_requested",
+              "detail": "short waiting; reclaim borrowed slot from L004 at next boundary"
+            },
+            {
+              "t": 261,
+              "kind": "boundary_release",
+              "detail": "L004 returned slot at segment boundary (reason=short_reclaim, loan=True, checkpoint=2949120B)"
+            },
+            {
+              "t": 263,
+              "kind": "long_admit",
+              "detail": "L005 admitted (loan); checkpoint=2031616B"
+            },
+            {
+              "t": 264,
+              "kind": "boundary_release",
+              "detail": "L003 returned slot at segment boundary (reason=short_reclaim, loan=True, checkpoint=3014656B)"
+            },
+            {
+              "t": 264,
+              "kind": "long_admit",
+              "detail": "L001 admitted (loan); checkpoint=3276800B"
+            },
+            {
+              "t": 320,
+              "kind": "cap",
+              "detail": "downstream cap -> 6 (book={'cap': 6, 'used': 3, 'free': 3, 'short_held': 0, 'long_base': 1, 'long_loan': 2})"
+            },
+            {
+              "t": 320,
+              "kind": "long_admit",
+              "detail": "L002 admitted (base); checkpoint=3276800B"
+            },
+            {
+              "t": 320,
+              "kind": "long_admit",
+              "detail": "L004 admitted (base); checkpoint=2949120B"
+            },
+            {
+              "t": 320,
+              "kind": "long_admit",
+              "detail": "L003 admitted (base); checkpoint=3014656B"
+            },
+            {
+              "t": 512,
+              "kind": "long_complete",
+              "detail": "L000 done at 512ms (8388608B)"
+            },
+            {
+              "t": 576,
+              "kind": "long_complete",
+              "detail": "L001 done at 576ms (8388608B)"
+            },
+            {
+              "t": 632,
+              "kind": "long_complete",
+              "detail": "L002 done at 632ms (8388608B)"
+            },
+            {
+              "t": 648,
+              "kind": "long_complete",
+              "detail": "L003 done at 648ms (8388608B)"
+            },
+            {
+              "t": 651,
+              "kind": "long_complete",
+              "detail": "L005 done at 651ms (8388608B)"
+            },
+            {
+              "t": 652,
+              "kind": "long_complete",
+              "detail": "L004 done at 652ms (8388608B)"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "segment_sweep": [
+    {
+      "seg_ticks_ms": 1,
+      "seg_bytes_KiB": 16,
+      "policy": "fixed",
+      "short_max_wait_ms": 6.0,
+      "short_p95_wait_ms": 6.0,
+      "short_mean_wait_ms": 3.5,
+      "short_sla_breaches": 2,
+      "long_retransmit_bytes": 0,
+      "long_makespan_ms": 1024,
+      "long_completed": 6
+    },
+    {
+      "seg_ticks_ms": 1,
+      "seg_bytes_KiB": 16,
+      "policy": "borrow",
+      "short_max_wait_ms": 7.0,
+      "short_p95_wait_ms": 7.0,
+      "short_mean_wait_ms": 4.5,
+      "short_sla_breaches": 4,
+      "long_retransmit_bytes": 0,
+      "long_makespan_ms": 518,
+      "long_completed": 6
+    },
+    {
+      "seg_ticks_ms": 2,
+      "seg_bytes_KiB": 32,
+      "policy": "fixed",
+      "short_max_wait_ms": 6.0,
+      "short_p95_wait_ms": 6.0,
+      "short_mean_wait_ms": 3.5,
+      "short_sla_breaches": 2,
+      "long_retransmit_bytes": 0,
+      "long_makespan_ms": 1024,
+      "long_completed": 6
+    },
+    {
+      "seg_ticks_ms": 2,
+      "seg_bytes_KiB": 32,
+      "policy": "borrow",
+      "short_max_wait_ms": 8.0,
+      "short_p95_wait_ms": 8.0,
+      "short_mean_wait_ms": 5.5,
+      "short_sla_breaches": 6,
+      "long_retransmit_bytes": 0,
+      "long_makespan_ms": 518,
+      "long_completed": 6
+    },
+    {
+      "seg_ticks_ms": 4,
+      "seg_bytes_KiB": 64,
+      "policy": "fixed",
+      "short_max_wait_ms": 6.0,
+      "short_p95_wait_ms": 6.0,
+      "short_mean_wait_ms": 3.5,
+      "short_sla_breaches": 2,
+      "long_retransmit_bytes": 0,
+      "long_makespan_ms": 1024,
+      "long_completed": 6
+    },
+    {
+      "seg_ticks_ms": 4,
+      "seg_bytes_KiB": 64,
+      "policy": "borrow",
+      "short_max_wait_ms": 8.0,
+      "short_p95_wait_ms": 8.0,
+      "short_mean_wait_ms": 5.5,
+      "short_sla_breaches": 6,
+      "long_retransmit_bytes": 0,
+      "long_makespan_ms": 518,
+      "long_completed": 6
+    },
+    {
+      "seg_ticks_ms": 8,
+      "seg_bytes_KiB": 128,
+      "policy": "fixed",
+      "short_max_wait_ms": 6.0,
+      "short_p95_wait_ms": 6.0,
+      "short_mean_wait_ms": 3.5,
+      "short_sla_breaches": 2,
+      "long_retransmit_bytes": 0,
+      "long_makespan_ms": 1024,
+      "long_completed": 6
+    },
+    {
+      "seg_ticks_ms": 8,
+      "seg_bytes_KiB": 128,
+      "policy": "borrow",
+      "short_max_wait_ms": 12.0,
+      "short_p95_wait_ms": 12.0,
+      "short_mean_wait_ms": 9.5,
+      "short_sla_breaches": 12,
+      "long_retransmit_bytes": 0,
+      "long_makespan_ms": 518,
+      "long_completed": 6
+    },
+    {
+      "seg_ticks_ms": 16,
+      "seg_bytes_KiB": 256,
+      "policy": "fixed",
+      "short_max_wait_ms": 6.0,
+      "short_p95_wait_ms": 6.0,
+      "short_mean_wait_ms": 3.5,
+      "short_sla_breaches": 2,
+      "long_retransmit_bytes": 0,
+      "long_makespan_ms": 1024,
+      "long_completed": 6
+    },
+    {
+      "seg_ticks_ms": 16,
+      "seg_bytes_KiB": 256,
+      "policy": "borrow",
+      "short_max_wait_ms": 20.0,
+      "short_p95_wait_ms": 20.0,
+      "short_mean_wait_ms": 17.5,
+      "short_sla_breaches": 12,
+      "long_retransmit_bytes": 0,
+      "long_makespan_ms": 518,
+      "long_completed": 6
+    }
+  ],
+  "phase_sweep": [
+    {
+      "burst_at_ms": 50,
+      "phase_mod_seg": 2,
+      "policy": "fixed",
+      "short_max_wait_ms": 6.0,
+      "short_mean_wait_ms": 3.5,
+      "short_sla_breaches": 2
+    },
+    {
+      "burst_at_ms": 50,
+      "phase_mod_seg": 2,
+      "policy": "borrow",
+      "short_max_wait_ms": 8.0,
+      "short_mean_wait_ms": 5.5,
+      "short_sla_breaches": 6
+    },
+    {
+      "burst_at_ms": 51,
+      "phase_mod_seg": 3,
+      "policy": "fixed",
+      "short_max_wait_ms": 6.0,
+      "short_mean_wait_ms": 3.5,
+      "short_sla_breaches": 2
+    },
+    {
+      "burst_at_ms": 51,
+      "phase_mod_seg": 3,
+      "policy": "borrow",
+      "short_max_wait_ms": 7.0,
+      "short_mean_wait_ms": 4.5,
+      "short_sla_breaches": 4
+    },
+    {
+      "burst_at_ms": 52,
+      "phase_mod_seg": 0,
+      "policy": "fixed",
+      "short_max_wait_ms": 6.0,
+      "short_mean_wait_ms": 3.5,
+      "short_sla_breaches": 2
+    },
+    {
+      "burst_at_ms": 52,
+      "phase_mod_seg": 0,
+      "policy": "borrow",
+      "short_max_wait_ms": 10.0,
+      "short_mean_wait_ms": 7.5,
+      "short_sla_breaches": 10
+    },
+    {
+      "burst_at_ms": 53,
+      "phase_mod_seg": 1,
+      "policy": "fixed",
+      "short_max_wait_ms": 6.0,
+      "short_mean_wait_ms": 3.5,
+      "short_sla_breaches": 2
+    },
+    {
+      "burst_at_ms": 53,
+      "phase_mod_seg": 1,
+      "policy": "borrow",
+      "short_max_wait_ms": 9.0,
+      "short_mean_wait_ms": 6.5,
+      "short_sla_breaches": 8
+    }
+  ]
+}

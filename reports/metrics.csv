@@ -1,0 +1,7 @@
+scenario,policy,short_count,short_max_wait_ms,short_p95_wait_ms,short_p99_wait_ms,short_mean_wait_ms,short_sla_ms,short_sla_breaches,long_count,long_completed,long_retransmit_KiB,long_retransmit_events,long_retransmit_ratio,long_delivered_MiB,long_makespan_ms
+burst,fixed,12,6.0,6.0,6.0,3.5,5,2,6,6,0.0,0,0.0,48.0,1024
+burst,borrow,12,8.0,8.0,8.0,5.5,5,6,6,6,0.0,0,0.0,48.0,518
+interrupt,fixed,12,4.0,4.0,4.0,2.167,5,0,6,6,256.0,4,0.005208,48.0,1055
+interrupt,borrow,12,8.0,8.0,8.0,6.167,5,8,6,6,384.0,6,0.007812,48.0,551
+capdrop,fixed,11,2.0,2.0,2.0,1.273,5,0,6,6,192.0,3,0.003906,48.0,1224
+capdrop,borrow,11,5.0,5.0,5.0,3.091,5,0,6,6,0.0,0,0.0,48.0,652

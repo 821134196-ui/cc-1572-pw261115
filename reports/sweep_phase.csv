@@ -1,0 +1,9 @@
+burst_at_ms,phase_mod_seg,policy,short_max_wait_ms,short_mean_wait_ms,short_sla_breaches
+50,2,fixed,6.0,3.5,2
+50,2,borrow,8.0,5.5,6
+51,3,fixed,6.0,3.5,2
+51,3,borrow,7.0,4.5,4
+52,0,fixed,6.0,3.5,2
+52,0,borrow,10.0,7.5,10
+53,1,fixed,6.0,3.5,2
+53,1,borrow,9.0,6.5,8
